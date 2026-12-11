@@ -1,0 +1,15 @@
+name: Build
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc libssh2-1-dev libssl-dev
+      - name: Build
+        run: sh build.sh
+      - name: Smoke check
+        run: ./sshprank -V && ./sshprank -H >/dev/null
